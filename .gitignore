@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+server/uploads/*/*
+!server/uploads/*/.gitkeep
+
+# password hashes: public repo me push na karein
+database/users.json
+database/customers.json
