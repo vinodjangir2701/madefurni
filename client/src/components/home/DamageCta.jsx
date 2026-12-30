@@ -11,10 +11,10 @@ const BARS = [14, 26, 40, 22, 48, 30, 56, 34, 44, 20, 36, 16];
 
 export function DamageCta() {
   return (
-    <section className=" bg-ink text-white mt-12 sm:mt-24">
-      <div className="reveal mx-auto grid max-w-content items-center gap-10 px-4 py-16 lg:grid-cols-[1.2fr_1fr] lg:px-6">
+    <section className="bg-ink text-white">
+      <div className="reveal mx-auto grid max-w-content items-center gap-10 px-4 py-14 lg:grid-cols-[1.2fr_1fr] lg:px-6">
         <div>
-          <h2 className="mt-3 text-section font-semibold">फर्नीचर टूट गया? बस दिखाइये और बोलिए.</h2>
+          <h2 className="text-section font-semibold">फर्नीचर टूट गया? बस दिखाइये और बोलिए.</h2>
           <ol className="mt-8 space-y-5">
             {STEPS.map(([Icon, title, text], i) => (
               <li key={title} className="flex gap-4">
@@ -32,7 +32,7 @@ export function DamageCta() {
           </ol>
           <Link
             href="/upload-damage-photo"
-            className="mt-9 inline-flex items-center gap-2 rounded-md bg-gold px-7 py-3 font-semibold text-ink hover:bg-gold-light"
+            className="btn btn-gold mt-9"
           >
             Photo upload karein <ArrowRight size={16} />
           </Link>

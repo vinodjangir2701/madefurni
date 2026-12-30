@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { Armchair, FileUp, CalendarCheck, Wrench } from "lucide-react";
 
 const STEPS = [
@@ -10,7 +11,7 @@ const STEPS = [
 export function HowWeWork() {
   return (
     <div className="mx-auto max-w-4xl">
-      <h2 className="mb-8 text-center text-section font-semibold">How We Work ?</h2>
+      <SectionHeading title="How We Work" />
       <ol className="grid grid-cols-2 gap-y-6 rounded-t-lg bg-estimator-gradient py-8 sm:grid-cols-4 pb-20 sm:pb-8">
         {STEPS.map(([label, Icon], i) => (
           <li key={label} className="relative flex flex-col items-center gap-3 text-center font-semibold">

@@ -33,7 +33,7 @@ export function GuidanceForm() {
     <div className="grid gap-8 rounded-lg bg-taupe p-6 text-white lg:grid-cols-[1fr_1.6fr] lg:p-10 -mt-10 sm:mt-0 py-12">
       <div>
         <h2 className="text-3xl font-semibold leading-tight">
-          Looking For Expert Guidance To Design Your Dream Home ?
+          Looking For Expert Guidance To Design Your Dream Home?
         </h2>
         <p className="mt-4">See the transformation we deliver</p>
       </div>

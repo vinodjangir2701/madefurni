@@ -38,7 +38,7 @@ export function Estimator({ configurations }) {
   const range = data.find((c) => c.spaceType === space && c.size === size);
 
   return (
-    <section className="mx-auto max-w-content px-4 lg:px-6">
+    <section className="section-wrap">
       <div className="grid rounded-lg border border-ink/10 shadow-card lg:grid-cols-2">
         <div className="border-b border-ink/10 p-4 lg:border-b-0 lg:border-r lg:p-6">
           <div className="grid grid-cols-2 rounded-md bg-surface-off">
@@ -104,7 +104,7 @@ export function Estimator({ configurations }) {
 
           <Link
             href="/estimate"
-            className="mt-5 flex items-center justify-center gap-2 rounded-md bg-brand-red px-4 py-3 font-semibold text-white hover:bg-brand-red-dark"
+            className="btn btn-primary mt-5 w-full"
           >
             Book On-Site Furniture Survey <ArrowRight size={16} />
           </Link>

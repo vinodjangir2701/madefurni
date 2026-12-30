@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
 import { Estimator } from "@/components/home/Estimator";
@@ -45,16 +46,16 @@ export default async function HomePage() {
       <BeforeAfter />
       <Services services={services} />
       <WhyMadeFurni />
-      <section className="mx-auto max-w-content px-4 lg:px-6">
+      <section className="section-wrap">
         <HowWeWork />
         <GuidanceForm />
       </section>
       <FeaturedProjects projects={projects} />
       <Testimonials items={testimonials} />
       {faqs.length > 0 && (
-        <section className="mx-auto max-w-content px-4 py-14 lg:px-6">
+        <section className="section-wrap">
           <JsonLd data={faqPageSchema(faqs)} />
-          <h2 className="mb-8 text-center text-section font-semibold">Frequently Asked questions</h2>
+          <SectionHeading title="Frequently Asked Questions" />
           <FaqAccordion items={faqs} />
         </section>
       )}

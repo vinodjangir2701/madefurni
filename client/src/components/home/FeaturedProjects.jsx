@@ -1,25 +1,19 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { Carousel } from "@/components/ui/Carousel";
+import { MapPin } from "lucide-react";
 
 export function FeaturedProjects({ projects }) {
   if (!projects.length) return null;
 
   return (
-    <section className="reveal mx-auto max-w-content px-4 py-14 lg:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="text-section font-semibold">Recent Projects</h2>
-        <Link href="/projects" className="flex items-center gap-2 font-semibold text-brand-red">
-          View all <ArrowRight size={16} />
-        </Link>
-      </div>
+    <section className="reveal section-wrap">
+      <SectionHeading title="Recent Projects" align="left" action={{ href: "/projects", label: "View all" }} />
 
-      <ul className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
+      <Carousel label="Recent projects" itemClassName={projects.length === 1 ? "w-full" : "w-[85%] sm:w-[30rem]"}>
         {projects.slice(0, 6).map((project) => (
-          <li
-            key={project.slug}
-            className={`shrink-0 snap-start ${projects.length === 1 ? "w-full" : "w-[85%] sm:w-[30rem]"}`}
-          >
             <Link
+              key={project.slug}
               href={`/projects/${project.slug}`}
               style={project.image ? { backgroundImage: `url(${project.image})` } : undefined}
               className="group flex h-80 flex-col justify-end rounded-lg bg-taupe bg-cover bg-center"
@@ -36,9 +30,8 @@ export function FeaturedProjects({ projects }) {
                 <span className="mt-2 line-clamp-2 block text-sm text-white/75">{project.excerpt}</span>
               </span>
             </Link>
-          </li>
         ))}
-      </ul>
+      </Carousel>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionHeading } from "@/components/SectionHeading";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Hammer, PaintRoller, Ruler, Wrench } from "lucide-react";
@@ -49,9 +50,9 @@ export function NeedPicker() {
   const ActiveIcon = need.icon;
 
   return (
-    <section className="reveal mx-auto max-w-content px-4 py-14 lg:px-6">
-      <h2 className="text-center text-section font-semibold">What does your home need today?</h2>
-      <div className="mt-8 grid gap-4 lg:grid-cols-[18rem_1fr]">
+    <section className="reveal section-wrap">
+      <SectionHeading title="What does your home need today?" />
+      <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
           {NEEDS.map(({ label, icon: Icon }, i) => (
             <button
@@ -85,7 +86,7 @@ export function NeedPicker() {
             </ul>
             <Link
               href={need.href}
-              className="group mt-7 inline-flex items-center gap-2 rounded-md bg-brand-red px-6 py-3 font-semibold text-white hover:bg-brand-red-dark"
+              className="group btn btn-primary mt-7"
             >
               {need.cta}
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />

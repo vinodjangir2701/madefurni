@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { Calculator, Camera, Hammer, Layers, Recycle } from "lucide-react";
 
 const CARDS = [
@@ -10,10 +11,9 @@ const CARDS = [
 
 export function WhyMadeFurni() {
   return (
-    <section className="reveal mx-auto max-w-content px-4 py-14 lg:px-6">
-      <h2 className="text-center text-section font-semibold">Why MadeFurni</h2>
-      <p className="mt-2 text-center text-lg text-ink/70">Simple to book, clear at every step</p>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="reveal section-wrap">
+      <SectionHeading title="Why MadeFurni" subtitle="Simple to book, clear at every step" />
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CARDS.map(([Icon, title, text, style], i) => (
           <li
             key={title}

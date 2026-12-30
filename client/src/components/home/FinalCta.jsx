@@ -3,7 +3,7 @@ import { ArrowRight, Camera } from "lucide-react";
 
 export function FinalCta() {
   return (
-    <section className="mx-auto max-w-content px-4 py-0 sm:py-14 lg:px-6">
+    <section className="section-wrap">
       <div className="reveal rounded-lg bg-promo-gradient px-6 py-14 text-center text-white">
         <h2 className="text-section font-semibold">Let&apos;s fix it, build it or make it new</h2>
         <p className="mx-auto mt-3 max-w-xl text-white/90">

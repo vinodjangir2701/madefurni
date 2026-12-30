@@ -1,27 +1,39 @@
 import Link from "next/link";
-import { Armchair, Sofa, Table2, Lamp, DoorClosed, Archive, Refrigerator, BedDouble } from "lucide-react";
+import { Carousel } from "@/components/ui/Carousel";
 
 const ITEMS = [
-  ["Chair Repair", Armchair, 'chair-repair'],
-  ["Sofa Restore", Sofa, 'sofa-restore'],
-  ["Table Finish", Table2, 'table-finish'],
-  ["Sofa Sets", Lamp, 'sofa-sets'],
-  ["Wardrobe", DoorClosed, 'wardrobe'],
-  ["Cabinet", Archive, 'cabinet'],
-  ["Kitchen", Refrigerator, 'kitchen'],
-  ["Bedroom", BedDouble, 'bedroom'],
+  ["Chair Repair", "chair-repair"],
+  ["Sofa Restore", "sofa-restore"],
+  ["Table Finish", "table-finish"],
+  ["Sofa Sets", "sofa-sets"],
+  ["Wardrobe", "wardrobe"],
+  ["Cabinet", "cabinet"],
+  ["Kitchen", "kitchen"],
+  ["Bedroom", "bedroom"],
 ];
 
 export function CategoryStrip() {
   return (
-    <nav aria-label="Categories" className="mx-auto grid max-w-content grid-cols-4 gap-4 px-4 py-10 lg:grid-cols-8">
-      {ITEMS.map(([label, Icon, name]) => (
-        <Link key={label} href="/services" className="flex flex-col items-center gap-2 text-center text-sm hover:text-brand-red">
-          {/* <Icon size={44} strokeWidth={1.3} className="text-brand-red" /> */}
-          <img src={`/images/categorystrip/${name}.svg`} alt="" width={84}/>
-          {label}
-        </Link>
-      ))}
-    </nav>
+    <section className="section-wrap">
+      <Carousel label="Categories" trackClassName="gap-3 lg:gap-4" itemClassName="w-28 sm:w-40 lg:w-44">
+        {ITEMS.map(([label, name]) => (
+          <Link
+            key={name}
+            href="/services"
+            className="group flex h-full flex-col items-center gap-2 rounded-lg bg-surface-off p-3 text-center text-sm font-medium transition-colors hover:bg-surface-cream hover:text-brand-red"
+          >
+            <img
+              src={`/images/categorystrip/${name}.svg`}
+              alt=""
+              width={153}
+              height={101}
+              draggable={false}
+              className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
+            />
+            {label}
+          </Link>
+        ))}
+      </Carousel>
+    </section>
   );
 }

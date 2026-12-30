@@ -28,7 +28,7 @@ export function FaqAccordion({ items }) {
                   }`}
                   aria-hidden
                 >
-                  {isOpen ? <Plus size={18} /> : <Minus size={18} />}
+                  {isOpen ? <Minus size={18} /> : <Plus size={18} />}
                 </span>
               </button>
             </h3>

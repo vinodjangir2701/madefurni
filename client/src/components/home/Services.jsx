@@ -1,17 +1,20 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import Link from "next/link";
 
 export function Services({ services }) {
   if (!services.length) return null;
 
   return (
-    <section className="mx-auto max-w-content px-4 py-14 lg:px-6">
-      <h2 className="mx-auto max-w-2xl text-center text-section font-semibold">
-        What Services Provided By MadeFurni
-      </h2>
-      <p className="mt-2 text-center text-lg">See the transformation we deliver</p>
+    <section className="bg-surface-off">
+      <div className="section-wrap">
+      <SectionHeading
+        title="Our Services"
+        subtitle="See the transformation we deliver"
+        action={{ href: "/services", label: "All services" }}
+        align="left"
+      />
 
-
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           services.slice(0, 6).map((service) => (
             <Link
@@ -19,18 +22,17 @@ export function Services({ services }) {
               href={`/services/${service.slug}`}
               /* Photo: public/images/services/<slug>.jpg */
               style={{ backgroundImage: `url(/images/services/${service.slug}.jpg)` }}
-              className="group flex aspect-square items-end rounded-lg bg-taupe bg-cover bg-center pb-0"
+              className="group flex aspect-[4/3] items-end overflow-hidden rounded-lg bg-taupe bg-cover bg-center shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-elevated"
             >
-              <span className="block w-full bg-ink/60 p-5 text-white transition-colors group-hover:bg-brand-red/85 text-center rounded-b-lg">
-                <span className="block text-2xl font-semibold leading-tight">{service.title}</span>
+              <span className="block w-full bg-ink/60 p-5 text-white transition-colors group-hover:bg-brand-red/85 text-center">
+                <span className="block text-xl font-semibold leading-tight">{service.title}</span>
                 {/* <span className="mt-2 block text-sm">{service.summary}</span> */}
               </span>
             </Link>
           ))
         }
       </div>
-
-
+      </div>
     </section>
   );
 }

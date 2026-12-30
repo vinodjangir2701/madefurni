@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionHeading } from "@/components/SectionHeading";
 import { useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 
@@ -7,12 +8,11 @@ export function BeforeAfter() {
   const [split, setSplit] = useState(50);
 
   return (
-    <section className="mx-auto max-w-content px-4 pt-14 lg:px-6">
-      <h2 className="text-section font-semibold">Restored to Perfection</h2>
-      <p className="mt-1 text-lg">See the transformation we deliver</p>
+    <section className="section-wrap">
+      <SectionHeading title="Restored to Perfection" subtitle="See the transformation we deliver" />
 
       {/* Photos: public/images/before.jpg aur after.jpg */}
-      <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-lg sm:aspect-[24/9] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-red">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-lg sm:aspect-[24/9] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-red">
         <div className="absolute inset-0 bg-gold-light bg-[url(/images/after.jpg)] bg-cover bg-center p-5 text-right">
           <p className="font-bold">AFTER</p>
           <p className="text-sm">Restored finish, aligned smooth work</p>
