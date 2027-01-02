@@ -1,12 +1,10 @@
+import { mediaUrl } from "@/utils/media";
 import { getJson } from "@/utils/getJson";
 function truncate(text, length) {
   if (!text) return "";
   return text.length > length ? `${text.slice(0, length).trimEnd()}…` : text;
 }
 
-// Uploaded photos ka URL "/uploads/..." hota hai, unke aage API ka address lagta hai.
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-const mediaUrl = (url) => (url?.startsWith("/") ? `${API}${url}` : url);
 
 /**
  * Fetched at request time so a newly published project shows up

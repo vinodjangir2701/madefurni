@@ -34,7 +34,8 @@ app.use(cors({
 
 app.use(express.json());
 app.use(cookieParser());
-app.use("/uploads", express.static(UPLOAD_ROOT));
+// /api/uploads isliye ki live server par proxy aksar sirf /api ko Node tak bhejta hai
+app.use(["/uploads", "/api/uploads"], express.static(UPLOAD_ROOT));
 
 
 app.get("/api/health", (req, res) => sendSuccess(res, "Server is healthy", { status: "ok" }));   // just for check

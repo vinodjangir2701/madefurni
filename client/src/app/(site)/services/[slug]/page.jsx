@@ -71,7 +71,7 @@ export default async function ServiceDetailPage({ params }) {
             <h2 className="font-display text-3xl font-bold text-ink">{service.summary}</h2>
           )}
           {service.description && (
-            <p className="mt-4 text-sm leading-relaxed text-ink/70">{service.description}</p>
+            <p className="mt-4 text-sub">{service.description}</p>
           )}
           <div className="mt-6 flex gap-3">
             <Button href="/book-carpenter" variant="accent">
@@ -121,7 +121,7 @@ export default async function ServiceDetailPage({ params }) {
           <h2 className="mt-1 font-display text-3xl font-bold text-ink">
             Trusted Vinyl Wrapping Experts in Dubai
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink/70">
+          <p className="mt-4 text-sub">
             Made furni helps you upgrade kitchens, wardrobes, doors, countertops, bathrooms,
             furniture, floors, and commercial interiors without full renovation.
           </p>

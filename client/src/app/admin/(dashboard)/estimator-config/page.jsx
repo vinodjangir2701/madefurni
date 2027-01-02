@@ -17,7 +17,7 @@ export default async function AdminEstimatorConfigPage() {
       <p className="mt-1 text-sm text-ink/60">
         This is what drives the Home page cost calculator — the moment this data exists here, the
         calculator should read from{" "}
-        <code className="rounded bg-surface-off px-1">GET /api/estimator/config</code> instead of
+        <code className="rounded-sm bg-surface-off px-1">GET /api/estimator/config</code> instead of
         its current static lookup table.
       </p>
       <EstimatorConfigManager

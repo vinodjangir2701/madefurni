@@ -16,7 +16,7 @@ export function SectionHeading({ eyebrow, title, subtitle, action, align = "cent
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-red">{eyebrow}</p>
         )}
         <h2 className="text-section font-semibold">{title}</h2>
-        {subtitle && <p className="mt-2 text-base text-ink/60 lg:text-lg">{subtitle}</p>}
+        {subtitle && <p className="mt-2 text-sub">{subtitle}</p>}
       </div>
       {action && (
         <Link href={action.href} className="flex shrink-0 items-center gap-2 font-semibold text-brand-red">

@@ -24,7 +24,7 @@ export default async function AccountDashboardLayout({ children }) {
     <section className="mx-auto max-w-content px-4 py-16 lg:px-6">
       <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
         <aside>
-          <p className="mb-4 text-sm text-ink/60">
+          <p className="mb-4 text-sub">
             Signed in as
             <br />
             <span className="font-medium text-ink">{customer.name}</span>

@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <PageHero title="Privacy Policy" imageAlt="Made Furni technician repairing a window" />
-      <article className="mx-auto max-w-narrow px-4 py-16 text-sm leading-relaxed text-ink/70 lg:px-6">
+      <article className="mx-auto max-w-narrow px-4 py-16 text-sub lg:px-6">
         <p className="text-xs text-ink/40">
           Last updated: {new Date().toLocaleDateString("en-IN")}
         </p>

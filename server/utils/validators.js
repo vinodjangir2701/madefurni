@@ -142,6 +142,9 @@ export const socialLinksSettingSchema = z.object({
   whatsapp: z.string().url().optional(),
   instagram: z.string().url().optional(),
   facebook: z.string().url().optional(),
+  linkedin: z.string().url().optional(),
+  x: z.string().url().optional(),
+  youtube: z.string().url().optional(),
 });
 
 export const contactSchema = z.object({

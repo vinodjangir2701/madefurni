@@ -6,7 +6,7 @@ export function ContactInfoCard({ icon: Icon, label, lines }) {
         <Icon size={22} aria-hidden />
       </span>
       <div>
-        <p className="text-sm text-muted">{label}</p>
+        <p className="text-sub">{label}</p>
         {lines.map(({ text, href }) =>
           href ? (
             <a key={text} href={href} className="block break-words font-semibold text-ink hover:text-brand-red">

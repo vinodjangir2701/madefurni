@@ -43,7 +43,7 @@ export default async function ReviewsPage() {
             {testimonials.map((t) => (
               <div key={t.id} className="rounded-lg border border-ink/10 bg-white p-6">
                 <p className="text-sm text-gold">{"★".repeat(t.rating)}</p>
-                <p className="mt-3 text-sm leading-relaxed text-ink/70">&ldquo;{t.quote}&rdquo;</p>
+                <p className="mt-3 text-sub">&ldquo;{t.quote}&rdquo;</p>
                 <p className="mt-4 text-sm font-medium text-ink">
                   {t.name} {t.role && <span className="font-normal text-ink/50">— {t.role}</span>}
                 </p>

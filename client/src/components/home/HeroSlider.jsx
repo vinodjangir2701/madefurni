@@ -44,35 +44,37 @@ export function HeroSlider() {
       >
         {/* Mobile par photo text ke neeche, desktop par poori background me */}
         <div className="absolute inset-x-0 top-44 bottom-0 sm:top-0">
-        {SLIDES.map(([, , src], i) => (
-          <Image
-            key={src}
-            src={src}
-            alt=""
-            fill
-            sizes=""
-            loading={i === 0 ? "eager" : "lazy"}
-            fetchPriority={i === 0 ? "high" : "auto"}
-            className={`object-cover object-[50%_top] sm:object-[72%_center] transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
-          />
-        ))}
+          {SLIDES.map(([, , src], i) => (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              fill
+              sizes=""
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              className={`object-cover object-[50%_top] sm:object-[72%_center] transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
+            />
+          ))}
           {/* Text padhne ke liye halka parda */}
           {/* <div className="absolute inset-0 bg-linear-to-b from-surface-cream to-transparent to-30% sm:bg-linear-to-r sm:from-surface-cream sm:via-surface-cream/65 sm:via-35% sm:to-60%" /> */}
           <div className="absolute inset-0 bg-ink/40" />
         </div>
 
-        <div className="relative mx-auto w-full max-w-content self-start px-4 pt-10 sm:self-center sm:px-16 sm:pt-0 lg:px-6">
-          <div key={index} className="max-w-lg motion-safe:animate-[hero-in_0.6s_ease-out]">
-            <h1 className="font-bold text-white text-5xl!">{title}</h1>   {/* text-hero */}
-            <p className="mt-4 text-lg text-white/80">{subtitle}</p>
-          </div>
-          <div className="mt-6 hidden flex-wrap gap-3 sm:flex">
-            <Link href="/estimate" className="btn btn-primary">
-              Get an estimate <ArrowRight size={16} />
-            </Link>
-            <Link href="/upload-damage-photo" className="btn btn-outline">
-              Send a photo
-            </Link>
+        <div className="relative mx-auto w-full max-w-content self-start px-4 pt-10 sm:self-center sm:px-16 sm:pt-0 lg:px-6 ">
+          <div className="flex flex-col items-center gap-4 text-center sm:items-center sm:text-center">
+            <div key={index} className="max-w-lg motion-safe:animate-[hero-in_0.6s_ease-out]">
+              <h1 className="font-bold text-white text-5xl!">{title}</h1>   {/* text-hero */}
+              <p className="mt-4 text-lg text-white/80">{subtitle}</p>
+            </div>
+            <div className="mt-6 hidden flex-wrap gap-3 sm:flex ">
+              <Link href="/estimate" className="btn btn-primary">
+                Get an estimate <ArrowRight size={16} />
+              </Link>
+              <Link href="/upload-damage-photo" className="btn btn-outline">
+                Send a photo
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -98,10 +100,10 @@ export function HeroSlider() {
       </div>
 
       <div className="relative mx-auto -mt-10 w-[min(92%,32rem)] rounded-lg bg-estimator-gradient p-4 shadow-elevated">
-        <p className="mb-3 text-ink/80">
+        <p className="mb-3 text-sub text-ink">
           From <strong>90-minutes</strong> doorstep repair services
         </p>
-        <div className="flex items-center justify-between rounded-md bg-white px-4 py-3">
+        <div className="btn-glow flex items-center justify-between rounded-xl bg-white px-4 py-3">
           <span className="flex items-center gap-2 font-semibold">
             <MapPin size={18} /> Jaipur
           </span>

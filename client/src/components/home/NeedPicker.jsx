@@ -77,7 +77,7 @@ export function NeedPicker() {
           <ActiveIcon aria-hidden size={220} strokeWidth={0.7} className="absolute -right-8 -bottom-8 text-brand-red/10" />
           <div className="relative max-w-lg">
             <h3 className="text-h2">{need.title}</h3>
-            <p className="mt-3 text-ink/70">{need.text}</p>
+            <p className="mt-3 text-sub">{need.text}</p>
             <ul className="mt-5 space-y-2">
               {need.points.map((point) => (
                 <li key={point} className="flex items-center gap-2 text-sm font-medium">

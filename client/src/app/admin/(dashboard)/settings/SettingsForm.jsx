@@ -88,6 +88,9 @@ export function SettingsForm({ initialSettings }) {
           { name: "whatsapp", label: "WhatsApp link" },
           { name: "instagram", label: "Instagram link" },
           { name: "facebook", label: "Facebook link" },
+          { name: "linkedin", label: "LinkedIn link" },
+          { name: "x", label: "X (Twitter) link" },
+          { name: "youtube", label: "YouTube link" },
         ]}
         values={initialSettings.socialLinks ?? {}}
       />

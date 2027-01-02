@@ -55,7 +55,7 @@ export function EstimateForm({ configurations = FALLBACK_CONFIGURATIONS }) {
       <div className="rounded-lg border border-ink/10 bg-white p-8 text-center">
         <CheckCircle2 size={32} className="mx-auto text-success" />
         <h2 className="mt-3 font-display text-2xl font-bold text-ink">Request received!</h2>
-        <p className="mt-3 text-sm text-ink/70">
+        <p className="mt-3 text-sub">
           We&apos;ve logged your estimate request and will follow up shortly to confirm details and
           schedule a site visit if needed.
         </p>

@@ -194,7 +194,7 @@ export function Header() {
         <Link
           href="/upload-damage-photo"
           {...upload.triggerProps}
-          className="hidden items-center gap-2 rounded-md border border-brand-red px-4 py-2 text-sm font-medium text-brand-red hover:bg-brand-red/5 lg:inline-flex"
+          className="btn-glow hidden items-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-brand-red lg:inline-flex bg-ink"
         >
           <UploadIcon ref={upload.ref} size={16} />
           Upload Damage Photo

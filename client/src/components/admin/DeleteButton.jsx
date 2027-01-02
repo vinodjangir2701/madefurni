@@ -13,6 +13,7 @@ export function DeleteButton({
   successMessage,
   refreshOnSuccess = true,
   onDeleted,
+  description = "This action can't be undone.",
 }) {
   const router = useRouter();
   const { show } = useToast();
@@ -49,7 +50,7 @@ export function DeleteButton({
         onCancel={() => setOpen(false)}
         onConfirm={handleConfirm}
         title={`Delete ${itemLabel}?`}
-        description="This action can't be undone."
+        description={description}
         confirmLabel="Delete"
         tone="danger"
         loading={loading}

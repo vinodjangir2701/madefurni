@@ -54,7 +54,7 @@ export function BookingForm() {
       <div className="mx-auto max-w-xl rounded-lg border border-ink/10 bg-white p-8 text-center ">
         <CheckCircle2 size={32} className="mx-auto text-success" />
         <h2 className="mt-3 font-display text-2xl font-bold text-ink">Booking request sent!</h2>
-        <p className="mt-3 text-sm text-ink/70">
+        <p className="mt-3 text-sub">
           We&apos;ll confirm your carpenter visit by phone or WhatsApp shortly.
         </p>
       </div>

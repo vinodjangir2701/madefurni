@@ -51,7 +51,7 @@ export default async function ResourcesPage() {
                   {post.category.name}
                 </p>
                 <h2 className="mt-2 font-display text-lg font-bold text-ink">{post.title}</h2>
-                {post.excerpt && <p className="mt-2 text-sm text-ink/60">{post.excerpt}</p>}
+                {post.excerpt && <p className="mt-2 text-sub">{post.excerpt}</p>}
               </Link>
             ))}
           </div>

@@ -1,11 +1,10 @@
 "use client";
 
+import { mediaUrl } from "@/utils/media";
 import { DataGrid } from "@/components/admin/DataGrid";
 import { StatusSelect } from "@/components/admin/StatusSelect";
 import { BulkStatusAction } from "@/components/admin/BulkStatusAction";
 import { BulkDeleteAction } from "@/components/admin/BulkDeleteAction";
-
-const API = process.env.NEXT_PUBLIC_API_URL;
 const ENDPOINT = "/api/admin/leads/uploads";
 
 const columns = [
@@ -21,9 +20,9 @@ const columns = [
           // eslint-disable-next-line @next/next/no-img-element -- admin-only tool, arbitrary upload host
           <img
             key={img.id}
-            src={`${API}${img.url}`}
+            src={mediaUrl(img.url)}
             alt=""
-            className="h-10 w-10 rounded object-cover"
+            className="h-10 w-10 rounded-sm object-cover"
           />
         ))}
       </div>

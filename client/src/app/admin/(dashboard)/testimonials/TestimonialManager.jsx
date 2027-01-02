@@ -1,5 +1,6 @@
 "use client";
 
+import { mediaUrl } from "@/utils/media";
 import { useState } from "react";
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -12,8 +13,6 @@ import { ImagePicker } from "@/components/admin/ImagePicker";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { useToast } from "@/components/ui/Toast";
 import { axiosClient } from "@/utils/helper";
-
-const API = process.env.NEXT_PUBLIC_API_URL;
 const RATING_OPTIONS = [5, 4, 3, 2, 1].map((n) => ({
   value: String(n),
   label: `${n} star${n > 1 ? "s" : ""}`,
@@ -63,7 +62,7 @@ export function TestimonialManager({ initialTestimonials }) {
               {t.media ? (
                 // eslint-disable-next-line @next/next/no-img-element -- admin-only tool, arbitrary upload host
                 <img
-                  src={`${API}${t.media.url}`}
+                  src={mediaUrl(t.media.url)}
                   alt=""
                   className="h-10 w-10 shrink-0 rounded-full object-cover"
                 />

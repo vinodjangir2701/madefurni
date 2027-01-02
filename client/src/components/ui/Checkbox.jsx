@@ -14,7 +14,7 @@ export const Checkbox = forwardRef(({ label, id, className = "", ...props }, ref
           ref={ref}
           type="checkbox"
           id={checkboxId}
-          className={`peer h-5 w-5 shrink-0 appearance-none rounded border border-ink/25 checked:border-brand-red checked:bg-brand-red ${className}`}
+          className={`peer h-5 w-5 shrink-0 appearance-none rounded-sm border border-ink/25 checked:border-brand-red checked:bg-brand-red ${className}`}
           {...props}
         />
         <Check

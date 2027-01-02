@@ -67,7 +67,7 @@ export function AccountLoginForm() {
             {loading ? "Signing in…" : "Sign In"}
           </Button>
 
-          <p className="mt-4 text-center text-sm text-ink/60">
+          <p className="mt-4 text-center text-sub">
             Don&apos;t have an account?{" "}
             <a href="/account/register" className="text-brand-red">
               Create one

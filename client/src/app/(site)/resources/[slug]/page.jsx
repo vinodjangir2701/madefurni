@@ -45,7 +45,7 @@ export default async function ResourceDetailPage({ params }) {
 
       <article className="mx-auto max-w-narrow px-4 py-16 lg:px-6">
         <p className="text-xs uppercase tracking-wide text-brand-red">{post.category.name}</p>
-        <div className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-ink/70">
+        <div className="mt-4 whitespace-pre-wrap text-sub">
           {post.content}
         </div>
       </article>

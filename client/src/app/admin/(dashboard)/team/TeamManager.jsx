@@ -1,5 +1,6 @@
 "use client";
 
+import { mediaUrl } from "@/utils/media";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -8,8 +9,6 @@ import { ImagePicker } from "@/components/admin/ImagePicker";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { useToast } from "@/components/ui/Toast";
 import { axiosClient } from "@/utils/helper";
-
-const API = process.env.NEXT_PUBLIC_API_URL;
 
 export function TeamManager({ initialMembers }) {
   const [members, setMembers] = useState(initialMembers);
@@ -52,7 +51,7 @@ export function TeamManager({ initialMembers }) {
               {m.media ? (
                 // eslint-disable-next-line @next/next/no-img-element -- admin-only tool, arbitrary upload host
                 <img
-                  src={`${API}${m.media.url}`}
+                  src={mediaUrl(m.media.url)}
                   alt=""
                   className="h-10 w-10 shrink-0 rounded-full object-cover"
                 />

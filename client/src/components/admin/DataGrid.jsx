@@ -157,7 +157,7 @@ export function DataGrid({
                         checked={allPageSelected}
                         onChange={togglePage}
                         aria-label="Select all rows on this page"
-                        className="h-4 w-4 rounded border-ink/25"
+                        className="h-4 w-4 rounded-sm border-ink/25"
                       />
                     </th>
                   )}
@@ -194,7 +194,7 @@ export function DataGrid({
                           checked={selected.has(row.id)}
                           onChange={() => toggleRow(row.id)}
                           aria-label="Select row"
-                          className="h-4 w-4 rounded border-ink/25"
+                          className="h-4 w-4 rounded-sm border-ink/25"
                         />
                       </td>
                     )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { mediaUrl } from "@/utils/media";
 import { useState } from "react";
 import { ImagePicker } from "@/components/admin/ImagePicker";
 import { Select } from "@/components/ui/Select";
@@ -7,8 +8,6 @@ import { Button } from "@/components/ui/Button";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { useToast } from "@/components/ui/Toast";
 import { axiosClient } from "@/utils/helper";
-
-const API = process.env.NEXT_PUBLIC_API_URL;
 
 const STAGE_OPTIONS = [
   { value: "gallery", label: "Gallery" },
@@ -56,12 +55,12 @@ export function GalleryManager({
             <div key={img.id} className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element -- admin-only tool */}
               <img
-                src={`${API}${img.media.url}`}
+                src={mediaUrl(img.media.url)}
                 alt={img.media.altText ?? ""}
                 className="aspect-square w-full rounded-md object-cover"
               />
               {withStage && img.stage && (
-                <span className="absolute left-1 top-1 rounded bg-ink/80 px-1.5 py-0.5 text-[10px] capitalize text-white">
+                <span className="absolute left-1 top-1 rounded-sm bg-ink/80 px-1.5 py-0.5 text-[10px] capitalize text-white">
                   {img.stage}
                 </span>
               )}

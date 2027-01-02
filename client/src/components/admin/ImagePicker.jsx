@@ -1,9 +1,8 @@
 "use client";
 
+import { mediaUrl } from "@/utils/media";
 import { useEffect, useState } from "react";
 import { axiosClient } from "@/utils/helper";
-
-const API = process.env.NEXT_PUBLIC_API_URL;
 
 /**
  * Single-image picker for fields that hold one `mediaId` (Testimonial,
@@ -33,9 +32,9 @@ export function ImagePicker({ value, onChange }) {
       <div className="flex items-center gap-3">
         {selected ? (
           // eslint-disable-next-line @next/next/no-img-element -- admin-only tool, arbitrary upload host
-          <img src={`${API}${selected.url}`} alt="" className="h-14 w-14 rounded object-cover" />
+          <img src={mediaUrl(selected.url)} alt="" className="h-14 w-14 rounded-sm object-cover" />
         ) : (
-          <div className="flex h-14 w-14 items-center justify-center rounded bg-surface-off text-xs text-ink/40">
+          <div className="flex h-14 w-14 items-center justify-center rounded-sm bg-surface-off text-xs text-ink/40">
             None
           </div>
         )}
@@ -65,10 +64,10 @@ export function ImagePicker({ value, onChange }) {
                 onChange(item.id);
                 setOpen(false);
               }}
-              className={`aspect-square overflow-hidden rounded border-2 ${item.id === value ? "border-brand-red" : "border-transparent"}`}
+              className={`aspect-square overflow-hidden rounded-sm border-2 ${item.id === value ? "border-brand-red" : "border-transparent"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- admin-only tool, arbitrary upload host */}
-              <img src={`${API}${item.url}`} alt="" className="h-full w-full object-cover" />
+              <img src={mediaUrl(item.url)} alt="" className="h-full w-full object-cover" />
             </button>
           ))}
         </div>

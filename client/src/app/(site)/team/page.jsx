@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/utils/media";
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/utils/structuredData";
@@ -9,8 +10,6 @@ export const metadata = buildMetadata({
   description: "Meet the people behind Made Furni's craftsmanship and service.",
   path: "/team",
 });
-
-const API = process.env.NEXT_PUBLIC_API_URL;
 
 async function getTeam() {
   return getJson("/api/team", []);
@@ -47,7 +46,7 @@ export default async function TeamPage() {
                 {member.media ? (
                   // eslint-disable-next-line @next/next/no-img-element -- arbitrary upload host
                   <img
-                    src={`${API}${member.media.url}`}
+                    src={mediaUrl(member.media.url)}
                     alt={member.name}
                     className="mx-auto h-32 w-32 rounded-full object-cover"
                   />
@@ -56,7 +55,7 @@ export default async function TeamPage() {
                 )}
                 <h2 className="mt-4 font-display text-lg font-bold text-ink">{member.name}</h2>
                 <p className="text-sm text-brand-red">{member.role}</p>
-                {member.bio && <p className="mt-2 text-sm text-ink/60">{member.bio}</p>}
+                {member.bio && <p className="mt-2 text-sub">{member.bio}</p>}
               </div>
             ))}
           </div>

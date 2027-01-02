@@ -40,9 +40,9 @@ export default async function ServicesPage() {
           <div className="grid gap-6 md:grid-cols-3">
             {services.map((service) => (
               <div key={service.slug} className="rounded-lg border border-ink/10 bg-white p-6">
-                <div className="mb-4 aspect-4/3 rounded bg-surface-off" aria-hidden />
+                <div className="mb-4 aspect-4/3 rounded-sm bg-surface-off" aria-hidden />
                 <h2 className="font-display text-lg font-bold text-ink">{service.title}</h2>
-                <p className="mt-2 text-sm text-ink/60">{service.summary}</p>
+                <p className="mt-2 text-sub">{service.summary}</p>
                 <Button
                   href={`/services/${service.slug}`}
                   variant="outline"

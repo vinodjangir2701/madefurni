@@ -48,7 +48,7 @@ export default async function ProjectDetailPage({ params }) {
         <div>
           <h2 className="font-display text-3xl font-bold text-ink">{project.title}</h2>
           {project.story && (
-            <p className="mt-4 text-sm leading-relaxed text-ink/70">{project.story}</p>
+            <p className="mt-4 text-sub">{project.story}</p>
           )}
 
           <div className="mt-8 flex gap-10">

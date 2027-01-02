@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/utils/media";
 import { accountFetch } from "@/api/accountFetch";
 
 export default async function AccountUploadsPage() {
@@ -21,9 +22,9 @@ export default async function AccountUploadsPage() {
                   // eslint-disable-next-line @next/next/no-img-element -- arbitrary upload host
                   <img
                     key={img.id}
-                    src={`${process.env.NEXT_PUBLIC_API_URL}${img.url}`}
+                    src={mediaUrl(img.url)}
                     alt=""
-                    className="h-14 w-14 rounded object-cover"
+                    className="h-14 w-14 rounded-sm object-cover"
                   />
                 ))}
               </div>

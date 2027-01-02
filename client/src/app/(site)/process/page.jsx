@@ -57,7 +57,7 @@ export default function ProcessPage() {
                 {i + 1}
               </span>
               <h2 className="mt-3 font-display text-base font-bold text-ink">{step.title}</h2>
-              <p className="mt-2 text-sm text-ink/60">{step.description}</p>
+              <p className="mt-2 text-sub">{step.description}</p>
             </li>
           ))}
         </ol>

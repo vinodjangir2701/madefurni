@@ -27,17 +27,18 @@
   --text-hero: clamp(2rem, 4.5vw, 3.25rem);
   --text-hero--line-height: 1.15;
 
-  --text-section: clamp(1.75rem, 3.5vw, 2.75rem);
+  --text-section: clamp(1.75rem, 2.5vw, 2.25rem);
   --text-section--line-height: 1.2;
 
   --text-question: clamp(1.0625rem, 2vw, 1.25rem);
   --text-question--line-height: 1.4;
 
   /* Border Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-pill: 10px;
 
   /* Shadows */
   --shadow-card: 0 2px 10px rgba(17, 17, 17, 0.06);
@@ -59,6 +60,22 @@
     #fec555 0%,
     #ffdb94 100%
   );
+}
+
+/* Mobile/tablet par chhota text bada; desktop jaisa tha waisa */
+@media (width < 64rem) {
+  :root {
+    --text-xs: 0.875rem;
+    --text-sm: 1rem;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    /* 16px se kam hone par iPhone apne aap zoom karta hai */
+    font-size: 1rem !important;
+    min-height: 3rem;
+  }
 }
 
 /* ============ BASE STYLES ============ */
@@ -134,6 +151,11 @@
 }
 
 /* Typography */
+/* Har sub-text / paragraph ka ek hi style (About page jaisa) */
+@utility text-sub {
+  @apply text-base text-muted lg:text-lg;
+}
+
 @utility text-display {
   @apply font-display text-4xl font-bold leading-tight tracking-tight lg:text-5xl;
 }
@@ -205,5 +227,30 @@
 @keyframes voice-bar {
   50% {
     scale: 1 0.35;
+  }
+}
+
+
+/* Ghoomta hua glowing border */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.btn-glow {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--glow-angle), #201111, #fec555, #ea5431, #ffdb94, #e52626) border-box;
+  
+  animation: glow-spin 3s linear infinite;
+}
+
+ 
+
+@keyframes glow-spin {
+  to {
+    --glow-angle: 360deg;
   }
 }

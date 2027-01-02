@@ -1,12 +1,11 @@
 "use client";
 
+import { mediaUrl } from "@/utils/media";
 import { useRef, useState } from "react";
-import { UploadCloud } from "lucide-react";
+import { ImageOff, UploadCloud } from "lucide-react";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { useToast } from "@/components/ui/Toast";
 import { axiosClient } from "@/utils/helper";
-
-const API = process.env.NEXT_PUBLIC_API_URL;
 
 export function MediaManager({ initialMedia, initialHasMore }) {
   const [media, setMedia] = useState(initialMedia);
@@ -16,6 +15,8 @@ export function MediaManager({ initialMedia, initialHasMore }) {
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef(null);
   const { show } = useToast();
+  const [broken, setBroken] = useState([]);
+  const markBroken = (id) => setBroken((ids) => (ids.includes(id) ? ids : [...ids, id]));
 
   
 
@@ -101,24 +102,53 @@ export function MediaManager({ initialMedia, initialHasMore }) {
                 key={item.id}
                 className="rounded-lg border border-ink/10 bg-white p-3 shadow-card"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- admin-only tool, arbitrary external upload host */}
-                <img
-                  src={`${API}${item.url}`}
-                  alt={item.altText ?? ""}
-                  className="mb-2 aspect-square w-full rounded object-cover"
-                />
+                {broken.includes(item.id) ? (
+                  <a
+                    href={mediaUrl(item.url)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mb-2 flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-md bg-surface-off p-2 text-center text-xs text-muted"
+                  >
+                    <ImageOff size={24} />
+                    File server par nahi mili. Dobara upload karein.
+                  </a>
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element -- admin-only tool, arbitrary external upload host
+                  <img
+                    src={mediaUrl(item.url)}
+                    alt={item.altText ?? ""}
+                    // page load hone se pehle hi fail ho chuki image ko bhi pakadta hai
+                    ref={(img) => {
+                      if (img?.complete && !img.naturalWidth) markBroken(item.id);
+                    }}
+                    onError={() => markBroken(item.id)}
+                    className="mb-2 aspect-square w-full rounded-md object-cover"
+                  />
+                )}
+                {item.usedIn?.length > 0 && (
+                  <p className="mb-2 line-clamp-2 text-xs text-muted" title={item.usedIn.join(", ")}>
+                    Used in {item.usedIn.join(", ")}
+                  </p>
+                )}
                 <input
                   defaultValue={item.altText ?? ""}
                   placeholder="Alt text"
                   onBlur={(e) => handleAltTextSave(item.id, e.target.value)}
-                  className="w-full rounded border border-ink/15 px-2 py-1 text-xs focus:border-brand-red focus:outline-hidden"
+                  className="w-full rounded-sm border border-ink/15 px-2 py-1 text-xs focus:border-brand-red focus:outline-hidden"
                 />
                 <div className="mt-2">
                   <DeleteButton
                     itemLabel="file"
                     refreshOnSuccess={false}
                     onDeleted={() => setMedia((prev) => prev.filter((m) => m.id !== item.id))}
-                    onDelete={() => axiosClient.delete(`/api/admin/media/${item.id}`)}
+                    description={
+                      item.usedIn?.length
+                        ? `Ye image yahan lagi hai: ${item.usedIn.join(", ")}. Delete karne par wahan se bhi hat jayegi.`
+                        : "This action can't be undone."
+                    }
+                    onDelete={() =>
+                      axiosClient.delete(`/api/admin/media/${item.id}${item.usedIn?.length ? "?force=true" : ""}`)
+                    }
                   />
                 </div>
               </div>

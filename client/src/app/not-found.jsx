@@ -15,7 +15,7 @@ export default function NotFound() {
       <main className="mx-auto flex min-h-[50vh] max-w-content flex-col items-center justify-center px-4 py-24 text-center lg:px-6">
         <p className="font-display text-6xl font-bold text-brand-red">404</p>
         <h1 className="mt-4 font-display text-2xl font-bold text-ink">Page not found</h1>
-        <p className="mt-2 max-w-md text-sm text-ink/60">
+        <p className="mt-2 max-w-md text-sub">
           The page you&apos;re looking for doesn&apos;t exist or may have moved. Try heading back to
           the homepage, or get in touch if you think this is a mistake.
         </p>

@@ -12,7 +12,7 @@ export default async function AdminSeoPage() {
       <p className="mt-1 text-sm text-ink/60">
         Site-wide default title and description, used as a fallback wherever a page doesn&apos;t set
         its own. Individual pages (Projects, Services, Blog posts) each still generate their own
-        specific metadata via <code className="rounded bg-surface-off px-1">buildMetadata()</code>.
+        specific metadata via <code className="rounded-sm bg-surface-off px-1">buildMetadata()</code>.
       </p>
       <SeoForm initial={settings?.seoDefaults} />
     </div>

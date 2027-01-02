@@ -4,7 +4,7 @@ import { Button } from "./ui/Button";
 
 export function ProjectCard({ project }) {
   return (
-    <article className="group overflow-hidden rounded-xl border border-ink/5 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated">
+    <article className="group overflow-hidden rounded-lg border border-ink/5 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated">
 
       {/* Project Image */}
       <div className="relative aspect-[4/3] overflow-hidden bg-surface-off">
@@ -24,7 +24,7 @@ export function ProjectCard({ project }) {
         )}
 
         {/* Location Badge */}
-        <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-ink shadow-sm backdrop-blur-sm">
+        <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-pill bg-white/95 px-3 py-1.5 text-xs font-medium text-ink shadow-sm backdrop-blur-sm">
           <MapPin size={13} className="text-brand-red" />
           {project.location}
         </div>
@@ -36,7 +36,7 @@ export function ProjectCard({ project }) {
           {project.title}
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/60">
+        <p className="mt-2 line-clamp-2 text-sub">
           {project.excerpt}
         </p>
 

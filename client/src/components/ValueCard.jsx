@@ -8,7 +8,7 @@ export function ValueCard({ icon, title, description }) {
         {icon}
       </span>
       <h3 className="font-display text-lg font-bold text-ink">{title}</h3>
-      <p className="mt-2 text-sm text-ink/70">{description}</p>
+      <p className="mt-2 text-sub">{description}</p>
     </div>
   );
 }

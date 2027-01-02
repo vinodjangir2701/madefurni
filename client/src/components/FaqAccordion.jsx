@@ -39,7 +39,7 @@ export function FaqAccordion({ items }) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="pb-5 text-base text-muted lg:text-lg">{item.answer}</p>
+                <p className="pb-5 text-sub">{item.answer}</p>
               </div>
             </div>
           </div>

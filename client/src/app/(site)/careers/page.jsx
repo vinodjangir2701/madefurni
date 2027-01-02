@@ -33,7 +33,7 @@ export default function CareersPage() {
         <h2 className="font-display text-2xl font-bold text-ink">
           We&apos;re not actively hiring right now
         </h2>
-        <p className="mt-3 text-sm text-ink/70">
+        <p className="mt-3 text-sub">
           But we&apos;re always happy to hear from skilled carpenters, installers, and craftspeople.
           Send us your details and we&apos;ll reach out when a role opens up.
         </p>

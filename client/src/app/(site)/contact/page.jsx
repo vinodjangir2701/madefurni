@@ -80,7 +80,7 @@ export default async function ContactPage() {
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-red">Quicker way</p>
           <h2 className="text-section font-semibold">Show us what needs fixing</h2>
-          <p className="mt-4 text-base text-muted lg:text-lg">
+          <p className="mt-4 text-sub">
             A photo explains more than a long message. Upload a few pictures of your furniture and we will get back to
             you.
           </p>

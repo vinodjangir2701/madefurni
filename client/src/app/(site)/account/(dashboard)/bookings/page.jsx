@@ -16,7 +16,7 @@ export default async function AccountBookingsPage() {
                 <p className="font-medium text-ink">{b.serviceType}</p>
                 <span className="rounded-pill bg-surface-off px-3 py-1 text-xs">{b.status}</span>
               </div>
-              <p className="mt-1 text-sm text-ink/60">
+              <p className="mt-1 text-sub">
                 {b.preferredDate
                   ? new Date(b.preferredDate).toLocaleDateString("en-IN")
                   : "No date set"}

@@ -71,7 +71,7 @@ export function InstantEstimateForm() {
         <div role="status" className="flex flex-col items-center justify-center gap-3 p-10 text-center">
           <CircleCheck size={48} className="text-success" />
           <h3 className="text-h2">Request sent!</h3>
-          <p className="text-muted">We have your details and will reach out to you.</p>
+          <p className="text-sub">We have your details and will reach out to you.</p>
           <button type="button" onClick={() => setStatus("idle")} className="btn btn-outline mt-2">
             Send another request
           </button>
