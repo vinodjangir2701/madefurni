@@ -54,22 +54,23 @@ export function NeedPicker() {
       <SectionHeading title="What does your home need today?" />
       <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
-          {NEEDS.map(({ label, icon: Icon }, i) => (
-            <button
-              key={label}
-              type="button"
-              aria-pressed={active === i}
-              onClick={() => setActive(i)}
-              className={`flex items-center gap-3 rounded-md border px-4 py-4 text-left text-sm font-semibold transition-all ${
-                active === i
-                  ? "border-taupe bg-taupe text-white shadow-elevated"
-                  : "border-ink/10 bg-white hover:-translate-y-0.5 hover:border-brand-red/40"
-              }`}
-            >
-              <Icon size={20} className={`shrink-0 ${active === i ? "text-gold" : "text-brand-red"}`} />
-              {label}
-            </button>
-          ))}
+          {
+            NEEDS.map(({ label, icon: Icon }, i) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={active === i}
+                onClick={() => setActive(i)}
+                className={`flex items-center gap-3 rounded-md border px-4 py-4 text-left text-sm font-semibold transition-all ${active === i
+                    ? "border-taupe bg-taupe text-white shadow-elevated"
+                    : "border-ink/10 bg-white hover:-translate-y-0.5 hover:border-brand-red/40"
+                  }`}
+              >
+                <Icon size={20} className={`shrink-0 ${active === i ? "text-gold" : "text-brand-red"}`} />
+                {label}
+              </button>
+            ))
+          }
         </div>
 
         <div aria-live="polite" className="relative overflow-hidden rounded-lg bg-surface-cream p-6 lg:p-10">

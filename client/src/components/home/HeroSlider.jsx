@@ -7,8 +7,8 @@ import { ChevronLeft, ChevronRight, MapPin, ArrowRight } from "lucide-react";
 
 const SLIDES = [
   ["Woodworking & Furniture Services", "From 90-minutes doorstep repair services", "/images/hero.jpg"],
-  ["Modular Kitchens, Built Around You", "Design, materials and installation handled end to end", "/images/hero2.jpg"],
-  ["Restore, Don't Replace", "Furniture restoration that looks and feels brand new", "/images/hero3.jpg"],
+  ["Modular Kitchens, Built Around You", "Design, materials and installation handled end to end", "/images/hero2.png"],
+  ["Restore, Don't Replace", "Furniture restoration that looks and feels brand new", "/images/hero3.png"],
 ];
 
 const arrow =
@@ -31,7 +31,7 @@ export function HeroSlider() {
   return (
     <section aria-roledescription="carousel" aria-label="Highlights">
       <div
-        className="relative flex h-[460px] items-center overflow-hidden bg-surface-cream lg:h-[460px]"
+        className="relative flex h-[460px] items-center overflow-hidden bg-surface-cream lg:h-[560px]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -50,20 +50,21 @@ export function HeroSlider() {
             src={src}
             alt=""
             fill
-            sizes="100vw"
+            sizes=""
             loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : "auto"}
             className={`object-cover object-[50%_top] sm:object-[72%_center] transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
           />
         ))}
           {/* Text padhne ke liye halka parda */}
-          <div className="absolute inset-0 bg-linear-to-b from-surface-cream to-transparent to-30% sm:bg-linear-to-r sm:from-surface-cream sm:via-surface-cream/65 sm:via-35% sm:to-60%" />
+          {/* <div className="absolute inset-0 bg-linear-to-b from-surface-cream to-transparent to-30% sm:bg-linear-to-r sm:from-surface-cream sm:via-surface-cream/65 sm:via-35% sm:to-60%" /> */}
+          <div className="absolute inset-0 bg-ink/40" />
         </div>
 
         <div className="relative mx-auto w-full max-w-content self-start px-4 pt-10 sm:self-center sm:px-16 sm:pt-0 lg:px-6">
           <div key={index} className="max-w-lg motion-safe:animate-[hero-in_0.6s_ease-out]">
-            <h1 className="text-hero font-bold text-ink">{title}</h1>
-            <p className="mt-4 text-lg text-ink/80">{subtitle}</p>
+            <h1 className="font-bold text-white text-5xl!">{title}</h1>   {/* text-hero */}
+            <p className="mt-4 text-lg text-white/80">{subtitle}</p>
           </div>
           <div className="mt-6 hidden flex-wrap gap-3 sm:flex">
             <Link href="/estimate" className="btn btn-primary">

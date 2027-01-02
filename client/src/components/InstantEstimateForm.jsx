@@ -1,137 +1,125 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "./ui/Button";
+import { ArrowRight, CircleCheck } from "lucide-react";
+import { Input } from "./ui/Input";
+import { Select } from "./ui/Select";
+import { Checkbox } from "./ui/Checkbox";
+import { VoiceTextarea } from "./ui/VoiceTextarea";
 import { axiosClient } from "@/utils/helper";
 
 const WORK_TYPES = [
   "Kitchen",
   "Wardrobe",
   "Furniture Repair",
-  "Interior Wrapping",
+  "Bedroom Furniture",
   "Office Furniture",
-];
+  "Window & Doors",
+  "Interior Wrapping",
+].map((type) => ({ value: type, label: type }));
 
-/**
- * "Get an Instant Estimate!" panel from the Contact page design.
- * Submits to the Estimate/Contact API — see brief §23 for the required
- * validate → submit → loading/success/error state machine every lead form
- * on the site follows.
- */
+/** Contact page ka estimate form: POST /api/contact */
 export function InstantEstimateForm() {
   const [status, setStatus] = useState("idle");
-  const [error, setError] = useState(null);
 
   async function handleSubmit(event) {
     event.preventDefault();
-    setStatus("loading");
-    setError(null);
-
     const form = new FormData(event.currentTarget);
-    const payload = {
-      name: form.get("name"),
-      email: form.get("email") || undefined,
-      phone: `+91${form.get("phone")}`,
-      message: `Location: ${form.get("location")} | Type of work: ${form.get("workType")} | WhatsApp updates: ${form.get("whatsapp") === "on" ? "yes" : "no"}`,
-    };
+    setStatus("loading");
+
+    const details = form.get("details").trim();
+    const message = [
+      `Location: ${form.get("location")} | Type of work: ${form.get("workType")} | WhatsApp updates: ${form.get("whatsapp") === "on" ? "yes" : "no"}`,
+      details,
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     try {
-      await axiosClient.post(`/api/contact`, payload);
+      await axiosClient.post("/api/contact", {
+        name: form.get("name"),
+        email: form.get("email") || undefined,
+        phone: `+91${form.get("phone")}`,
+        message,
+      });
       setStatus("success");
     } catch {
       setStatus("error");
-      setError("Something went wrong sending your request — please try again or call us directly.");
     }
   }
 
-  if (status === "success") {
-    return (
-      <div className="rounded-lg bg-taupe p-8 text-white lg:p-10">
-        <h2 className="font-display text-2xl font-bold lg:text-3xl">Request sent!</h2>
-        <p className="mt-3 text-sm text-white/80">
-          We&apos;ve got your details and will reach out shortly to confirm your estimate.
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <div className="rounded-lg bg-taupe p-8 text-white lg:p-10">
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-        <div>
-          <h2 className="font-display text-2xl font-bold lg:text-3xl">Get an Instant Estimate!</h2>
-          <p className="mt-4 text-sm text-white/80">
-            Tell us about your space and the work you need done — we&apos;ll follow up with a
-            no-obligation estimate, usually within a business day.
-          </p>
-        </div>
+    <div className="grid overflow-hidden rounded-lg border border-ink/10 bg-white shadow-elevated lg:grid-cols-[1fr_1.4fr]">
+      <div className="bg-taupe p-6 text-white lg:p-10">
+        <h2 className="text-section font-semibold">Get an Instant Estimate</h2>
+        <p className="mt-4 text-base text-white/80 lg:text-lg">
+          Tell us about your space and the work you need. We will contact you to confirm the details.
+        </p>
+        <ol className="mt-8 space-y-4">
+          {["Fill the form or speak your message", "We call or WhatsApp you", "You get an estimate"].map((step, i) => (
+            <li key={step} className="flex items-center gap-3">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold font-semibold text-ink">
+                {i + 1}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-          <input
-            name="name"
+      {status === "success" ? (
+        <div role="status" className="flex flex-col items-center justify-center gap-3 p-10 text-center">
+          <CircleCheck size={48} className="text-success" />
+          <h3 className="text-h2">Request sent!</h3>
+          <p className="text-muted">We have your details and will reach out to you.</p>
+          <button type="button" onClick={() => setStatus("idle")} className="btn btn-outline mt-2">
+            Send another request
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="grid gap-4 p-6 sm:grid-cols-2 lg:p-10">
+          <Input name="name" label="Name" required autoComplete="name" />
+          <Input
+            name="phone"
+            type="tel"
+            label="Phone number"
             required
-            placeholder="Name"
-            className="rounded-md border border-white/20 bg-taupe px-4 py-3 text-sm placeholder:text-white/50 focus:border-white"
+            inputMode="numeric"
+            pattern="[0-9]{10}"
+            maxLength={10}
+            placeholder="10 digit number"
+            title="10 digit mobile number"
           />
-          <input
-            name="email"
-            type="email"
-            placeholder="Email Address"
-            className="rounded-md border border-white/20 bg-taupe px-4 py-3 text-sm placeholder:text-white/50 focus:border-white"
-          />
-          <div className="flex rounded-md border border-white/20">
-            <span className="flex items-center px-3 text-sm text-white/70">+91</span>
-            <input
-              name="phone"
-              required
-              pattern="[0-9]{10}"
-              placeholder="Phone number"
-              className="w-full bg-taupe px-2 py-3 text-sm placeholder:text-white/50 focus:outline-hidden"
+          <Input name="email" type="email" label="Email (optional)" autoComplete="email" />
+          <Input name="location" label="Location" required placeholder="Area, city" />
+          <div className="sm:col-span-2">
+            <Select name="workType" label="Type of work" required placeholder="Select work type" options={WORK_TYPES} />
+          </div>
+          <div className="sm:col-span-2">
+            <VoiceTextarea
+              name="details"
+              rows={4}
+              maxLength={1500}
+              label="Message (optional)"
+              placeholder="Kaam ke baare me likhein ya bolkar batayein"
             />
           </div>
-          <input
-            name="location"
-            required
-            placeholder="Location"
-            className="rounded-md border border-white/20 bg-taupe px-4 py-3 text-sm placeholder:text-white/50 focus:border-white"
-          />
-          <select
-            name="workType"
-            required
-            defaultValue=""
-            className="rounded-md border border-white/20 bg-taupe px-4 py-3 text-sm text-white/80 focus:border-white"
-          >
-            <option value="" disabled>
-              Type of Work
-            </option>
-            {WORK_TYPES.map((type) => (
-              <option key={type} value={type} className="text-ink">
-                {type}
-              </option>
-            ))}
-          </select>
-
-          <label className="mt-1 flex items-center gap-2 text-xs text-white/70">
-            <input type="checkbox" name="whatsapp" defaultChecked className="h-4 w-4" />
-            Update me on WhatsApp
-          </label>
-          <p className="text-[11px] text-white/50">
-            By proceeding, you are authorizing Madefurni to get in touch with you through calls, sms
-            or e-mail.
-          </p>
-
-          {error && <p className="text-xs text-red-200">{error}</p>}
-
-          <Button
-            type="submit"
-            variant="primary"
-            className="mt-2 justify-center bg-gold text-ink hover:bg-gold-light"
-            disabled={status === "loading"}
-          >
-            {status === "loading" ? "Sending…" : "Send To Us →"}
-          </Button>
+          <div className="sm:col-span-2">
+            <Checkbox name="whatsapp" label="Update me on WhatsApp" defaultChecked />
+            <p className="mt-2 text-xs text-muted">
+              By proceeding, you are authorizing MadeFurni to get in touch with you through calls, SMS or e-mail.
+            </p>
+          </div>
+          {status === "error" && (
+            <p role="alert" className="text-sm text-error sm:col-span-2">
+              Request could not be sent. Please try again or call us directly.
+            </p>
+          )}
+          <button type="submit" disabled={status === "loading"} className="btn btn-primary disabled:opacity-60 sm:col-span-2">
+            {status === "loading" ? "Sending…" : "Send To Us"} <ArrowRight size={16} />
+          </button>
         </form>
-      </div>
+      )}
     </div>
   );
 }

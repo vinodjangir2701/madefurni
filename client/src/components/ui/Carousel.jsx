@@ -93,12 +93,12 @@ export function Carousel({ label, children, itemClassName = "", trackClassName =
       </ul>
 
       {!edges.start && (
-        <button type="button" aria-label="Scroll left" onClick={() => slide(-1)} className={`${arrow} -left-3`}>
+        <button type="button" aria-label="Scroll left" onClick={() => slide(-1)} className={`${arrow} -left-16`}>
           <ChevronLeft size={20} />
         </button>
       )}
       {!edges.end && (
-        <button type="button" aria-label="Scroll right" onClick={() => slide(1)} className={`${arrow} -right-3`}>
+        <button type="button" aria-label="Scroll right" onClick={() => slide(1)} className={`${arrow} -right-16`}>
           <ChevronRight size={20} />
         </button>
       )}

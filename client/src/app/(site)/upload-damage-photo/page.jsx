@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/PageHero";
 import { DamageUploadForm } from "@/components/DamageUploadForm";
+import bannerImage from "@/assets/contact/banner.jpg";
 
 import { buildMetadata } from "@/utils/seo";
 
@@ -12,7 +13,15 @@ export const metadata = buildMetadata({
 export default function UploadDamagePhotoPage() {
   return (
     <>
-      <PageHero title="Upload Damage Photo" imageAlt="Made Furni technician repairing a window" />
+      <PageHero
+        title="Upload Your Damage furniture Photo"
+        image={bannerImage}
+        imageAlt="MadeFurni carpenter at work"
+        breadcrumb={[
+          { label: "Home", href: "/" },
+          { label: "Upload Damage Photo", href: "/upload-damage-photo" },
+        ]}
+      />
       <section className="mx-auto max-w-content px-4 py-16 lg:px-6">
         <DamageUploadForm />
       </section>

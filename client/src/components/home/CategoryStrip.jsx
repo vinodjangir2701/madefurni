@@ -15,7 +15,7 @@ const ITEMS = [
 export function CategoryStrip() {
   return (
     <section className="section-wrap">
-      <Carousel label="Categories" trackClassName="gap-3 lg:gap-4" itemClassName="w-28 sm:w-40 lg:w-44">
+      <Carousel label="Categories" trackClassName="gap-3 lg:gap-4" itemClassName="w-28 sm:w-36 lg:w-32">
         {ITEMS.map(([label, name]) => (
           <Link
             key={name}

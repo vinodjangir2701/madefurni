@@ -17,12 +17,16 @@ export function MediaManager({ initialMedia, initialHasMore }) {
   const fileInputRef = useRef(null);
   const { show } = useToast();
 
+  
+
   async function handleLoadMore() {
     setLoadingMore(true);
     try {
       const nextPage = page + 1;
       const { data } = await axiosClient.get(`/api/admin/media?page=${nextPage}`);
       setMedia((prev) => [...prev, ...data.items]);
+
+
       setPage(nextPage);
       setHasMore(data.hasMore);
     } catch (err) {
@@ -44,6 +48,8 @@ export function MediaManager({ initialMedia, initialHasMore }) {
     try {
       const { data: created } = await axiosClient.post("/api/admin/media", body);
       setMedia((prev) => [...created, ...prev]);
+
+
       show(`${created.length} file(s) uploaded.`, "success");
     } catch (err) {
       show(err instanceof Error ? err.message : "Upload failed", "error");
@@ -82,7 +88,10 @@ export function MediaManager({ initialMedia, initialHasMore }) {
       </label>
       {uploading && <p className="mt-2 text-xs text-ink">Uploading…</p>}
 
-      {media.length === 0 ? (
+      {
+      media.length === 0 
+      ?
+      (
         <p className="mt-6 text-sm text-ink/50">No media uploaded yet.</p>
       ) : (
         <>

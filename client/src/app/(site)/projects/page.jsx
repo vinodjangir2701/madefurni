@@ -6,6 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { faqPageSchema, breadcrumbSchema } from "@/utils/structuredData";
 import { buildMetadata } from "@/utils/seo";
 import { getPublishedProjects } from "@/api/getProjects";
+import bannerImage from "@/assets/contact/banner.jpg";
+import { Testimonials } from "@/components/home/Testimonials";
+import { getJson } from "@/utils/getJson";
 
 export const metadata = buildMetadata({
   title: "Projects",
@@ -22,6 +25,12 @@ const faqs = [
 ];
 
 export default async function ProjectsPage() {
+
+  const [testimonials, faqs] = await Promise.all([
+    getJson("/api/testimonials", []),
+    getJson("/api/faqs", []),
+  ]);
+
   const projects = await getPublishedProjects();
 
   return (
@@ -36,6 +45,7 @@ export default async function ProjectsPage() {
 
       <PageHero
         title="Precision Woodworking & Funniture Services"
+        image={bannerImage}
         imageAlt="Made Furni technician repairing a window"
         breadcrumb={[
           { label: "Home", href: "/" },
@@ -44,9 +54,14 @@ export default async function ProjectsPage() {
       />
       <CategoryIconNav />
 
-      <section className="mx-auto max-w-content px-4 pb-16 lg:px-6">
+      <section className="mx-auto max-w-content px-4 pb-16 lg:px-6 mt-10">
         <ProjectsGrid projects={projects} />
       </section>
+
+      <section className="mb-20">
+        <Testimonials items={testimonials} />
+      </section>
+
 
       <section className="mx-auto max-w-content px-4 pb-16 lg:px-6">
         <h2 className="mb-8 text-center font-display text-2xl font-bold text-ink lg:text-3xl">
@@ -54,6 +69,9 @@ export default async function ProjectsPage() {
         </h2>
         <FaqAccordion items={faqs} />
       </section>
+
+
+
     </>
   );
 }

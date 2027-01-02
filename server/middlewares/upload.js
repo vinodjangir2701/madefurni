@@ -18,7 +18,7 @@ function uploader(folder, files) {
       destination: dir,
       filename: (req, file, cb) => cb(null, `${randomUUID()}${EXT[file.mimetype]}`),
     }),
-    limits: { fileSize: 1 * 1024 * 1024, files },
+    limits: { fileSize: 10 * 1024 * 1024, files },
     fileFilter: (req, file, cb) =>
       EXT[file.mimetype] ? cb(null, true) : cb(new ApiError(400, "Only JPEG, PNG or WEBP images are allowed.")),
   });

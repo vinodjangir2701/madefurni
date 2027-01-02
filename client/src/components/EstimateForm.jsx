@@ -9,6 +9,7 @@ import { useToast } from "@/components/ui/Toast";
 import { FALLBACK_CONFIGURATIONS } from "@/utils/estimator-data";
 import { formatInr } from "@/utils/format";
 import { axiosClient } from "@/utils/helper";
+import { User, Phone, Mail, MapPin } from "lucide-react";
 
 export function EstimateForm({ configurations = FALLBACK_CONFIGURATIONS }) {
   const spaceTypes = useMemo(
@@ -64,7 +65,7 @@ export function EstimateForm({ configurations = FALLBACK_CONFIGURATIONS }) {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-8 lg:grid-cols-2">
-      <div className="rounded-lg border border-ink/10 bg-white p-6 shadow-card">
+      <div className="rounded-lg border border-ink/10 bg-white p-6 shadow-2xl shadow-ink/10">
         <h2 className="font-display text-lg font-bold text-ink">1. Your space</h2>
         <div className="mt-4 grid grid-cols-2 gap-4">
           <Select
@@ -100,19 +101,22 @@ export function EstimateForm({ configurations = FALLBACK_CONFIGURATIONS }) {
         )}
       </div>
 
-      <div className="rounded-lg border border-ink/10 bg-white p-6 shadow-card">
-        <h2 className="font-display text-lg font-bold text-ink">2. Your details</h2>
+      <div className="rounded-lg border border-ink/10 bg-white p-6 shadow-2xl shadow-ink/10">
+        <h2 className="font-display text-lg font-bold text-ink">
+          2. Your details
+        </h2>
+
         <div className="mt-4 flex flex-col gap-3">
-          <Input name="name" required label="Name" />
-          <Input name="phone" required label="Phone" />
-          <Input name="email" type="email" label="Email (optional)" />
-          <Input name="location" label="Location" />
+          <Input name="name" required label="Name" icon="user" />
+          <Input name="phone" required label="Phone" icon="phone" />
+          <Input name="email" type="email" label="Email (optional)" icon="mail" />
+          <Input name="location" label="Location" icon="map-pin" />
         </div>
 
         <Button
           type="submit"
           variant="accent"
-          className="mt-5 w-full justify-center"
+          className="mt-10 mb-10 w-full justify-center"
           disabled={status === "loading"}
         >
           {status === "loading" ? "Sending…" : "Get My Estimate →"}
@@ -121,3 +125,5 @@ export function EstimateForm({ configurations = FALLBACK_CONFIGURATIONS }) {
     </form>
   );
 }
+
+

@@ -85,7 +85,7 @@ export function DamageUploadForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto max-w-xl rounded-lg border border-ink/10 bg-white p-6 shadow-card lg:p-8"
+      className="mx-auto max-w-xl rounded-lg border border-ink/10 bg-white p-6 lg:p-8 shadow-2xl shadow-ink/10"
     >
       <label className="flex cursor-pointer flex-col items-center gap-2 rounded-md border-2 border-dashed border-brand-red/40 px-4 py-8 text-center hover:border-brand-red/70">
         <UploadCloud size={28} className="text-brand-red/60" />

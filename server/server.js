@@ -3,7 +3,6 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import { connectDB } from "./config/db.js";
 import { UPLOAD_ROOT } from "./middlewares/upload.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import publicRouter from "./routers/public.router.js";
@@ -12,6 +11,15 @@ import adminRouter from "./routers/admin.router.js";
 import { sendSuccess, sendNotFound } from "./utils/response.js";
 
 if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is missing in server/.env");
+
+import dns from "node:dns";
+import { connectDB } from './config/db.js';
+
+
+if (process.env.DNS_SERVERS) {
+  dns.setServers(process.env.DNS_SERVERS.split(","));
+}
+
 
 const app = express();
 

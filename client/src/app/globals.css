@@ -1,6 +1,7 @@
+
 @import "tailwindcss";
 
-/* ============ GLOBAL THEME — colors, font, sizes yahin se badlein ============ */
+/* ============ GLOBAL THEME ============ */
 @theme {
   /* Colors */
   --color-ink: #211b16;
@@ -18,33 +19,49 @@
   --color-success: #2e9e5b;
   --color-error: #d64545;
 
-  /* Font name (Google Font "Outfit"). Figma me Inter hai: yahan aur app/layout.jsx me naam badal dein. */
+  /* Fonts */
   --font-sans: "Outfit", system-ui, sans-serif;
   --font-display: "Outfit", system-ui, sans-serif;
 
-  /* Font sizes */
+  /* Font Sizes */
   --text-hero: clamp(2rem, 4.5vw, 3.25rem);
   --text-hero--line-height: 1.15;
+
   --text-section: clamp(1.75rem, 3.5vw, 2.75rem);
   --text-section--line-height: 1.2;
-  --text-question: clamp(1.0625rem, 2vw, 1.375rem);
+
+  --text-question: clamp(1.0625rem, 2vw, 1.25rem);
   --text-question--line-height: 1.4;
 
+  /* Border Radius */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-pill: 999px;
 
+  /* Shadows */
   --shadow-card: 0 2px 10px rgba(17, 17, 17, 0.06);
   --shadow-elevated: 0 8px 28px rgba(17, 17, 17, 0.12);
 
+  /* Containers */
   --container-content: 1200px;
   --container-narrow: 640px;
 
-  --background-image-promo-gradient: linear-gradient(90deg, #e52626 0%, #ea5431 100%);
-  --background-image-estimator-gradient: linear-gradient(135deg, #fec555 0%, #ffdb94 100%);
+  /* Gradients */
+  --background-image-promo-gradient: linear-gradient(
+    90deg,
+    #e52626 0%,
+    #ea5431 100%
+  );
+
+  --background-image-estimator-gradient: linear-gradient(
+    135deg,
+    #fec555 0%,
+    #ffdb94 100%
+  );
 }
 
+/* ============ BASE STYLES ============ */
 @layer base {
   *,
   ::after,
@@ -53,205 +70,112 @@
   ::file-selector-button {
     border-color: var(--color-gray-200, currentcolor);
   }
+
   html {
     scroll-behavior: smooth;
   }
+
   body {
     @apply bg-surface font-sans text-ink antialiased;
   }
+
   button:not(:disabled),
   select {
     cursor: pointer;
   }
+
   :focus-visible {
     outline: 2px solid var(--color-brand-red);
     outline-offset: 2px;
   }
+
   @media (prefers-reduced-motion: reduce) {
-    * {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
   }
 }
 
-/* scroll chalega, scrollbar nahi dikhega */
+/* ============ CUSTOM UTILITIES ============ */
+
+/* Hide Scrollbar */
 @utility no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
+
   &::-webkit-scrollbar {
     display: none;
   }
 }
 
-/* Har section ki ek jaisi width aur spacing */
+/* Common Section Wrapper */
 @utility section-wrap {
   @apply mx-auto w-full max-w-content px-4 py-10 lg:px-6 lg:py-14;
 }
 
-/* Ek jaise buttons: "btn btn-primary" */
+/* Buttons */
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors;
 }
+
 @utility btn-primary {
   @apply bg-brand-red text-white hover:bg-brand-red-dark;
 }
+
 @utility btn-outline {
   @apply border border-ink/20 bg-white text-ink hover:border-ink;
 }
+
 @utility btn-gold {
   @apply bg-gold text-ink hover:bg-gold-light;
 }
 
+/* Typography */
 @utility text-display {
   @apply font-display text-4xl font-bold leading-tight tracking-tight lg:text-5xl;
 }
+
 @utility text-h1 {
   @apply font-display text-3xl font-bold leading-tight tracking-tight lg:text-4xl;
 }
+
 @utility text-h2 {
   @apply font-display text-2xl font-bold leading-snug lg:text-3xl;
 }
+
 @utility text-h3 {
   @apply font-display text-xl font-bold leading-snug;
 }
+
 @utility text-h4 {
   @apply font-display text-lg font-bold leading-snug;
 }
+
 @utility text-body-lg {
   @apply text-base leading-relaxed lg:text-lg;
 }
+
 @utility text-body {
   @apply text-sm leading-relaxed lg:text-base;
 }
+
 @utility text-body-sm {
   @apply text-sm leading-normal;
 }
+
 @utility text-caption {
   @apply text-xs leading-normal text-ink/50;
 }
+
 @utility text-label {
   @apply text-xs font-semibold uppercase tracking-wide text-ink/50;
 }
 
-@import "tailwindcss";
+/* ============ SCROLL REVEAL ANIMATION ============ */
 
-/* ============ GLOBAL THEME — colors, font, sizes yahin se badlein ============ */
-@theme {
-  /* Colors */
-  --color-ink: #211b16;
-  --color-black: #000000;
-  --color-surface: #ffffff;
-  --color-surface-off: #f7f5f1;
-  --color-surface-cream: #fff3dd;
-  --color-brand-red: #e52626;
-  --color-brand-red-dark: #c21f1f;
-  --color-brand-orange: #ea5431;
-  --color-gold: #fec555;
-  --color-gold-light: #ffdb94;
-  --color-taupe: #7e685a;
-  --color-muted: #737373;
-  --color-success: #2e9e5b;
-  --color-error: #d64545;
-
-  /* Font name (Google Font "Outfit"). Figma me Inter hai: yahan aur app/layout.jsx me naam badal dein. */
-  --font-sans: "Outfit", system-ui, sans-serif;
-  --font-display: "Outfit", system-ui, sans-serif;
-
-  /* Font sizes */
-  --text-hero: clamp(2rem, 4.5vw, 3.25rem);
-  --text-hero--line-height: 1.15;
-  --text-section: clamp(1.75rem, 3.5vw, 2.75rem);
-  --text-section--line-height: 1.2;
-  --text-question: clamp(1.0625rem, 2vw, 1.375rem);
-  --text-question--line-height: 1.4;
-
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
-
-  --shadow-card: 0 2px 10px rgba(17, 17, 17, 0.06);
-  --shadow-elevated: 0 8px 28px rgba(17, 17, 17, 0.12);
-
-  --container-content: 1200px;
-  --container-narrow: 640px;
-
-  --background-image-promo-gradient: linear-gradient(90deg, #e52626 0%, #ea5431 100%);
-  --background-image-estimator-gradient: linear-gradient(135deg, #fec555 0%, #ffdb94 100%);
-}
-
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-  html {
-    scroll-behavior: smooth;
-  }
-  body {
-    @apply bg-surface font-sans text-ink antialiased;
-  }
-  button:not(:disabled),
-  select {
-    cursor: pointer;
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-brand-red);
-    outline-offset: 2px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-}
-
-/* scroll chalega, scrollbar nahi dikhega */
-@utility no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-@utility text-display {
-  @apply font-display text-4xl font-bold leading-tight tracking-tight lg:text-5xl;
-}
-@utility text-h1 {
-  @apply font-display text-3xl font-bold leading-tight tracking-tight lg:text-4xl;
-}
-@utility text-h2 {
-  @apply font-display text-2xl font-bold leading-snug lg:text-3xl;
-}
-@utility text-h3 {
-  @apply font-display text-xl font-bold leading-snug;
-}
-@utility text-h4 {
-  @apply font-display text-lg font-bold leading-snug;
-}
-@utility text-body-lg {
-  @apply text-base leading-relaxed lg:text-lg;
-}
-@utility text-body {
-  @apply text-sm leading-relaxed lg:text-base;
-}
-@utility text-body-sm {
-  @apply text-sm leading-normal;
-}
-@utility text-caption {
-  @apply text-xs leading-normal text-ink/50;
-}
-@utility text-label {
-  @apply text-xs font-semibold uppercase tracking-wide text-ink/50;
-}
-
-/* Scroll karne par section halke se upar aata hai. Unsupported browser me content seedha dikhta hai. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal {
@@ -261,21 +185,25 @@
     }
   }
 }
+
+/* ============ KEYFRAME ANIMATIONS ============ */
+
 @keyframes reveal-up {
   from {
     opacity: 0;
     translate: 0 28px;
   }
 }
+
 @keyframes hero-in {
   from {
     opacity: 0;
     translate: 0 14px;
   }
 }
+
 @keyframes voice-bar {
   50% {
     scale: 1 0.35;
   }
 }
-

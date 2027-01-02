@@ -1,33 +1,66 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Camera, Check, Hammer, Handshake, ListChecks } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
-import { ValueCard } from "@/components/ValueCard";
-import { TrustPill } from "@/components/TrustPill";
+import { SectionHeading } from "@/components/SectionHeading";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { faqPageSchema, breadcrumbSchema } from "@/utils/structuredData";
 import { buildMetadata } from "@/utils/seo";
+// Dummy photos: apni asli photos isi naam se src/assets/about/ me rakh dein
+import bannerImage from "@/assets/about/banner.jpg";
+import workshopImage from "@/assets/about/workshop.jpg";
+import whyUsImage from "@/assets/about/why-us.jpg";
+import { ValueCard } from "@/components/ValueCard";
 
 export const metadata = buildMetadata({
   title: "About Us",
   description:
-    "Made Furni is a Dubai-based furniture and vinyl wrapping specialist — professional woodworking, kitchen and wardrobe upgrades, and interior wrapping.",
+    "MadeFurni is a Jaipur based furniture and woodworking service for repairs, restoration, modular kitchens, wardrobes and custom furniture.",
   path: "/about",
 });
 
-// TODO: source from CMS (`pages` + `faqs` tables) once the admin panel is wired up.
-const faqs = [
-  {
-    question: "Where can I find the nearest Asian store ?",
-    answer:
-      "You can use the store locator tool on the website to find the nearest Asian Paints store. Simply enter your location to get a list of nearby stores.",
-  },
-  { question: "How can I contact madefurni store ?", answer: "" },
-  { question: "How do I choose the right color for my home ?", answer: "" },
-  { question: "Can I get help with color selection from Asian Paints ?", answer: "" },
+// Page ka saara text yahin hai, baad me yahin se edit karein
+const VALUES = [
+  [Hammer, "What We Do", "Furniture repair and restoration, modular kitchens, wardrobes, bedroom and office furniture, windows and doors."],
+  [ListChecks, "Our Approach", "We understand your need, check measurements and material, share an estimate and start work after you approve."],
+  [Handshake, "Our Promise", "Clear communication, careful workmanship and a clean site once the job is done."],
 ];
 
-export default function AboutPage() {
-  const answeredFaqs = faqs.filter((f) => f.answer);
+const REASONS = [
+  "Carpenter visit at your doorstep",
+  "Estimate before work starts",
+  "Photo based quote on WhatsApp",
+  "Repair as well as new furniture",
+];
 
+const FAQS = [
+  {
+    question: "Which services does MadeFurni offer?",
+    answer:
+      "We handle furniture repair and restoration, modular kitchens, wardrobes, bedroom and office furniture, and window and door work.",
+  },
+  {
+    question: "How can I contact MadeFurni?",
+    answer:
+      "Use the Contact Us page, book a carpenter online, or upload a photo of your furniture and our team will get in touch.",
+  },
+  {
+    question: "How do I get an estimate?",
+    answer:
+      "Use the estimate page to choose your work type, material and size. The final price is confirmed after checking the actual requirement.",
+  },
+  {
+    question: "Can you repair old furniture instead of replacing it?",
+    answer:
+      "In many cases, yes. Send us a few photos and we will tell you whether repair, restoration or replacement makes more sense.",
+  },
+];
+
+const bodyText = "text-base text-muted lg:text-md";
+const photo = "h-auto w-full rounded-lg object-cover aspect-4/3 shadow-card";
+
+export default function AboutPage() {
   return (
     <>
       <JsonLd
@@ -36,91 +69,89 @@ export default function AboutPage() {
           { name: "About Us", path: "/about" },
         ])}
       />
-      {answeredFaqs.length > 0 && <JsonLd data={faqPageSchema(answeredFaqs)} />}
+      <JsonLd data={faqPageSchema(FAQS)} />
 
       <PageHero
-        title="About madefurni"
-        imageAlt="Made Furni technician repairing a window"
+        title="About MadeFurni"
+        image={bannerImage}
+        imageAlt="Furniture work by MadeFurni"
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "About Us", href: "/about" },
         ]}
       />
 
-      <section className="mx-auto grid max-w-content gap-10 px-4 py-16 lg:grid-cols-2 lg:px-6">
-        <div className="aspect-4/3 rounded-lg bg-surface-off" aria-hidden />
+      <section className="section-wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <Image src={workshopImage} alt="MadeFurni woodworking" sizes="(min-width: 1024px) 560px, 100vw" className={photo} />
         <div>
-          <h2 className="font-display text-3xl font-bold text-ink">
-            Madefurni - Professional woodworking
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink/70">
-            Carlton Hotel wanted to refresh outdated and dark interior areas without traditional
-            renovation. The goal was to improve the hotel&apos;s look while avoiding high
-            replacement costs, long downtime, dust, noise, and guest disruption.
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-red">Who we are</p>
+          <h2 className="text-section font-semibold">Woodwork you can rely on</h2>
+          <p className={`mt-4 ${bodyText}`}>
+            MadeFurni is a furniture and woodworking service in Jaipur, helping homes and offices with repairs and new
+            work.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-ink/70">
-            Wrap Zone upgraded key hotel areas using premium vinyl wrapping for reception.
+          <p className={`mt-3 ${bodyText}`}>
+            From a loose hinge to a complete modular kitchen, you can book, share photos and get an estimate in one
+            place.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-content px-4 pb-16 lg:px-6">
-        <h2 className="mb-4 font-display text-2xl font-bold text-ink">Who We Are</h2>
-        <blockquote className="border-l-2 border-brand-red pl-4 text-sm leading-relaxed text-ink/70">
-          Carlton Hotel wanted to refresh outdated and dark interior areas without traditional
-          renovation. The goal was to improve the hotel&apos;s look while avoiding high replacement
-          costs, long downtime, dust, noise, and guest disruption. Wrap Zone upgraded key hotel
-          areas using premium vinyl wrapping for reception.
-        </blockquote>
-      </section>
+       
 
-      <section className="bg-taupe px-4 py-16 lg:px-6">
-        <div className="mx-auto grid max-w-content gap-6 md:grid-cols-3">
-          <ValueCard
-            icon="🧰"
-            title="What We Do"
-            description="We transform existing surfaces with premium vinyl wrapping for homes and commercial spaces in Dubai. Our services cover kitchens, wardrobes, doors, countertops, backsplash, bathrooms, furniture, walls, floors, offices, retail spaces, hotels, restaurants, elevators, and yacht interiors."
-          />
-          <ValueCard
-            icon="🗂️"
-            title="Our Approach"
-            description="We start by checking the surface, space, and finish required. Our team prepares the area, recommends suitable vinyl films, applies the wrap with professional tools, and completes the work with clean trimming, sealing, final inspection, quality assurance, and client approval."
-          />
-          <ValueCard
-            icon="🤝"
-            title="Our Promise"
-            description="We focus on clean work, clear guidance, premium film selection, and professional installation — whether it's a small kitchen upgrade or a full commercial interior transformation, delivering a finish that looks modern, feels premium, and supports daily use."
-          />
+      <section className="bg-surface-off bg-taupe my-4">
+        <div className="section-wrap">
+          <h2 className="text-section font-semibold text-white text-center mb-12">How we serve you</h2>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {VALUES.map(([Icon, title, text]) => (
+              <li
+                key={title}
+                className="rounded-lg border border-ink/10  transition duration-300 hover:-translate-y-1 hover:shadow-elevated bg-linear-to-b from-gold to-gold-light p-6"
+              >
+                <span className="flex size-12 items-center justify-center rounded-full bg-ink/10 text-brand-red">
+                  <Icon size={22} />
+                </span>
+                <h3 className="mt-4 text-xl font-semibold">{title}</h3>
+                <p className={`mt-2 ${bodyText} text-ink/70!`}>{text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-content gap-10 px-4 py-16 lg:grid-cols-2 lg:px-6">
-        <div className="aspect-4/3 rounded-lg bg-surface-off" aria-hidden />
+
+
+      <section className="section-wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <Image
+          src={whyUsImage}
+          alt="Modular kitchen"
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className={`lg:order-2 ${photo}`}
+        />
         <div>
-          <p className="text-sm text-ink/50">Why madefurni ?</p>
-          <h2 className="mt-1 font-display text-3xl font-bold text-ink">
-            Trusted Vinyl Wrapping Experts in Dubai
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink/70">
-            Made furni helps you upgrade kitchens, wardrobes, doors, countertops, bathrooms,
-            furniture, floors, and commercial interiors without full renovation. Our team uses
-            premium architectural vinyl films, proper surface preparation, and clean installation
-            methods to deliver a modern finish with less mess and faster turnaround.
-          </p>
-          <div className="mt-6 grid grid-cols-2 gap-4">
-            <TrustPill label="Lower Renovation Cost" />
-            <TrustPill label="Fast Project Turnaround" />
-            <TrustPill label="Mess-Free Installation" />
-            <TrustPill label="Premium Finish Options" />
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-red">Why MadeFurni</p>
+          <h2 className="text-section font-semibold">Simple from start to finish</h2>
+          <ul className="mt-5 space-y-3">
+            {REASONS.map((reason) => (
+              <li key={reason} className={`flex items-center gap-3 ${bodyText}`}>
+                <Check size={20} className="shrink-0 text-brand-red" /> {reason}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/book-carpenter" className="btn btn-primary">
+              Book Carpenter <ArrowRight size={16} />
+            </Link>
+            <Link href="/upload-damage-photo" className="btn btn-outline">
+              <Camera size={16} /> Send a photo
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-content px-4 pb-16 lg:px-6">
-        <h2 className="mb-8 text-center font-display text-2xl font-bold text-ink lg:text-3xl">
-          Frequently Asked questions
-        </h2>
-        <FaqAccordion items={answeredFaqs} />
+      <section className="section-wrap">
+        <SectionHeading title="Frequently Asked Questions" />
+        <FaqAccordion items={FAQS} />
       </section>
     </>
   );

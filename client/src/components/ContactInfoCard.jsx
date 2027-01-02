@@ -1,21 +1,24 @@
-export function ContactInfoCard({ icon: Icon, label, value, href }) {
-  const content = (
-    <div className="flex h-full flex-col gap-4 rounded-lg bg-surface-off p-6">
-      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-red shadow-card">
-        <Icon size={20} aria-hidden />
+/** lines: [{ text, href? }] - ek card me ek se zyada number aa sakte hain */
+export function ContactInfoCard({ icon: Icon, label, lines }) {
+  return (
+    <div className="flex h-full flex-col gap-4 rounded-lg  bg-surface-off p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-elevated">
+      <span className="flex size-12 items-center justify-center rounded-full bg-white text-brand-red">
+        <Icon size={22} aria-hidden />
       </span>
       <div>
-        <p className="text-sm text-ink/60">{label}</p>
-        <p className="font-medium text-taupe">{value}</p>
+        <p className="text-sm text-muted">{label}</p>
+        {lines.map(({ text, href }) =>
+          href ? (
+            <a key={text} href={href} className="block break-words font-semibold text-ink hover:text-brand-red">
+              {text}
+            </a>
+          ) : (
+            <p key={text} className="font-semibold text-ink">
+              {text}
+            </p>
+          ),
+        )}
       </div>
     </div>
-  );
-
-  return href ? (
-    <a href={href} className="block h-full">
-      {content}
-    </a>
-  ) : (
-    content
   );
 }
